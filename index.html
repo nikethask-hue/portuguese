@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Portu-Ease • Jogos de Português</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* GENERAL LAYOUT & BACKGROUND */
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #fdf5ff, #f3fbff);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      color: #263143;
+    }
+
+    .page {
+      max-width: 900px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffbdd2, #ffe9a3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: #5d6a80;
+      line-height: 1.2;
+    }
+
+    .brand-sub-en {
+      font-size: 0.75rem;
+      color: #7a8699;
+    }
+
+    .header-right {
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      align-items:flex-end;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #d7f7e3, #f7fff4);
+      font-size: 0.8rem;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      white-space: nowrap;
+    }
+
+    .sub-link {
+      font-size:0.8rem;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(0,0,0,0.08);
+      text-decoration:none;
+      background:#ffffff;
+      color:#374151;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.1rem);
+      margin: 0 0 4px;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #ff9fb8, #ffa6a6, #ffc78d);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #5d6a80;
+      margin-bottom: 4px;
+      max-width: 520px;
+    }
+
+    .subtitle-en {
+      font-size: 0.8rem;
+      color: #7a8699;
+      margin-bottom: 10px;
+      max-width: 520px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px dashed rgba(0, 0, 0, 0.07);
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.9);
+      line-height: 1.2;
+    }
+
+    .pill-en {
+      font-size: 0.72rem;
+      color: #7a8699;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: #5d6a80;
+      margin-bottom: 2px;
+    }
+
+    .hero-note-en {
+      font-size: 0.75rem;
+      color: #7a8699;
+      margin-bottom: 14px;
+    }
+
+    .btn-main {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff9fb8, #ffc78d);
+      box-shadow: 0 6px 14px rgba(255, 163, 179, 0.6);
+      cursor: pointer;
+      margin-right: 8px;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 16px 0 2px;
+    }
+
+    .section-title-en {
+      font-size: 0.85rem;
+      color: #7a8699;
+      margin-bottom: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: #5d6a80;
+      margin-bottom: 2px;
+    }
+
+    .section-sub-en {
+      font-size: 0.75rem;
+      color: #7a8699;
+      margin-bottom: 8px;
+    }
+
+    /* AGE LEVELS */
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .level-card {
+      border-radius: 16px;
+      padding: 9px 11px;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-align: left;
+      transition: 0.15s;
+    }
+
+    .level-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .level-selected {
+      border-color: rgba(154, 156, 255, 0.9);
+      box-shadow: 0 6px 16px rgba(139, 92, 246, 0.25);
+    }
+
+    .level-age-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .level-age {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .level-emoji {
+      font-size: 1.2rem;
+    }
+
+    .level-extra {
+      font-size: 0.78rem;
+      color: #5d6a80;
+    }
+
+    .level-extra-en {
+      font-size: 0.72rem;
+      color: #7a8699;
+    }
+
+    /* GAME CARDS */
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .game-card {
+      border-radius: 16px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.09);
+    }
+
+    .game-preterito { background: linear-gradient(135deg, #b5f5dd, #ecfff6); }
+    .game-imperativo { background: linear-gradient(135deg, #d9d2ff, #f5f1ff); }
+    .game-vocab { background: linear-gradient(135deg, #ffeaa7, #fffaf0); }
+    .game-dialogos { background: linear-gradient(135deg, #ffb6d9, #fff1f7); }
+
+    .game-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .game-title {
+      font-weight: 700;
+    }
+
+    .game-emoji {
+      font-size: 1.3rem;
+    }
+
+    .game-sub {
+      font-size: 0.78rem;
+      color: #4c566a;
+      margin-bottom: 2px;
+    }
+
+    .game-sub-en {
+      font-size: 0.72rem;
+      color: #7a8699;
+      margin-bottom: 2px;
+    }
+
+    .game-example {
+      font-size: 0.76rem;
+      font-style: italic;
+    }
+
+    .game-example-en {
+      font-size: 0.7rem;
+      color: #7a8699;
+    }
+
+    /* DAILY QUESTION LABEL */
+    .daily-label {
+      margin-top:20px;
+      text-align:center;
+      font-weight:700;
+      font-size:1.05rem;
+      color:#374151;
+    }
+
+    .daily-label-en {
+      text-align:center;
+      font-size:0.8rem;
+      color:#6b7280;
+      margin-bottom:10px;
+    }
+
+    /* GAME AREA (ALL GAMES BELOW) */
+    #game-area {
+      margin-top: 0;
+      padding: 14px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(216,248,229,0.95), rgba(254,247,222,0.95));
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .game-screen {
+      display: none;
+      text-align: center;
+    }
+
+    .game-screen.active {
+      display: block;
+    }
+
+    .game-title-main {
+      font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+
+    .game-description {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      color: #435246;
+    }
+
+    .question {
+      margin: 10px 0;
+      font-size: 1rem;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+
+    .option-btn {
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid #e2d9ff;
+      background: #f9f6ff;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.12s;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .option-btn.yellow {
+      border-color: #ffe0aa;
+      background: #fff8e8;
+    }
+
+    .option-btn.pink {
+      border-color: #ffd0e5;
+      background: #fff0f8;
+    }
+
+    #feedback {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      min-height: 1.2em;
+    }
+
+    .back-info {
+      font-size: 0.8rem;
+      color: #435246;
+    }
+
+    /* SUBSCRIPTIONS */
+    #subscriptions {
+      margin-top:24px;
+    }
+
+    .teacher-note {
+      font-size: 0.83rem;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e8f7ff, #fff7fb);
+      margin-bottom: 16px;
+    }
+
+    .teacher-note-en {
+      font-size: 0.76rem;
+      color:#56627a;
+      margin-top:4px;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .plan {
+      border-radius: 18px;
+      padding: 14px;
+      background: #ffffff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan.popular {
+      border-color: #8b5cf6;
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan.popular::before {
+      content: "Mais completo • Most advanced";
+      position: absolute;
+      top: 8px;
+      right: -40px;
+      transform: rotate(12deg);
+      background: #8b5cf6;
+      color: #ffffff;
+      padding: 2px 40px;
+      font-size: 0.7rem;
+    }
+
+    .plan-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .plan-name-en {
+      font-size: 0.78rem;
+      color:#7a8699;
+    }
+
+    .for-who {
+      font-size: 0.78rem;
+      color:#5d6a80;
+    }
+
+    .for-who-en {
+      font-size: 0.72rem;
+      color:#7a8699;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .price span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color:#6b7280;
+    }
+
+    .price-en {
+      font-size: 0.75rem;
+      color:#7a8699;
+    }
+
+    .plans ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 8px 0 8px;
+      font-size: 0.8rem;
+      color:#4b5563;
+    }
+
+    .plans li {
+      margin-bottom: 4px;
+    }
+
+    .plans li::before {
+      content: "• ";
+      color:#8b5cf6;
+    }
+
+    .hint-en {
+      font-size: 0.74rem;
+      color:#7a8699;
+      margin-top:4px;
+    }
+
+    .cta-button {
+      margin-top: auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border:none;
+      cursor:pointer;
+      font-size:0.85rem;
+      font-weight:600;
+    }
+
+    .cta-outline {
+      background:#ffffff;
+      border:1px solid rgba(0,0,0,0.1);
+      color:#374151;
+    }
+
+    .cta-solid {
+      background:linear-gradient(135deg, #8b5cf6, #ec4899);
+      color:#ffffff;
+      box-shadow:0 6px 16px rgba(139,92,246,0.4);
+    }
+
+    .cta-note {
+      margin-top:3px;
+      font-size:0.72rem;
+      color:#6b7280;
+    }
+
+    .faq {
+      margin-top:18px;
+      font-size:0.8rem;
+      color:#4b5563;
+    }
+
+    .faq-en {
+      font-size:0.75rem;
+      color:#6b7280;
+    }
+
+    footer {
+      margin-top: 16px;
+      font-size: 0.74rem;
+      color: #5d6a80;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-en {
+      font-size: 0.72rem;
+      color: #7a8699;
+    }
+
+    .link {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+      .page { padding:14px; }
+      header { flex-direction:column; align-items:flex-start; gap:8px; }
+      .header-right { align-items:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="logo">🇵🇹</div>
+        <div>
+          <div class="brand-title">Portu-Ease</div>
+          <div class="brand-sub">
+            Jogos simples para começar português do zero
+          </div>
+          <div class="brand-sub brand-sub-en">
+            Simple games to start Portuguese from zero
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="tag">Nível iniciante (A0–A1)</div>
+        <a class="sub-link" href="#subscriptions">Subscrições • Subscriptions</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section>
+      <h1>
+        Aprende português com
+        <span class="highlight">jogos rápidos e coloridos</span>.
+      </h1>
+      <p class="subtitle">
+        Escolhe a tua idade e pratica
+        <strong>pretérito</strong>, <strong>imperativo</strong> e vocabulário real de Portugal.
+      </p>
+      <p class="subtitle-en">
+        Choose your age and practise
+        <strong>pretérito</strong>, <strong>imperativo</strong> and real-life Portuguese vocabulary.
+      </p>
+
+      <div class="pills">
+        <div class="pill">
+          🧸 7–9 anos • palavras simples<br>
+          <span class="pill-en">7–9 years · simple words</span>
+        </div>
+        <div class="pill">
+          🎯 10–12 anos • frases completas<br>
+          <span class="pill-en">10–12 years · full sentences</span>
+        </div>
+        <div class="pill">
+          ⚡ 13–15 • diálogos rápidos<br>
+          <span class="pill-en">13–15 years · quick dialogues</span>
+        </div>
+        <div class="pill">
+          ☕ Adultos • frases do dia a dia<br>
+          <span class="pill-en">Adults · everyday phrases</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:6px;">
+        <button class="btn-main" onclick="document.getElementById('levels').scrollIntoView({behavior:'smooth'});">
+          Começar ▶
+        </button>
+        <button class="btn-ghost" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'});">
+          Ver jogos
+        </button>
+      </div>
+
+      <div class="hero-note">
+        5 minutos por dia já ajudam — perfeito para pausa de estudo ou café ☕
+      </div>
+      <div class="hero-note-en">
+        5 minutes a day already helps — perfect for a study break or a coffee ☕
+      </div>
+    </section>
+
+    <!-- AGE LEVELS -->
+    <section id="levels">
+      <div class="section-title">1. Escolhe a tua idade</div>
+      <div class="section-title-en">1. Choose your age</div>
+      <div class="section-sub" id="age-text">
+        Nenhuma idade escolhida ainda.
+      </div>
+      <div class="section-sub-en">
+        No age chosen yet.
+      </div>
+
+      <div class="levels">
+        <div class="level-card" onclick="selectAge(this, '7–9 anos')">
+          <div class="level-age-row">
+            <span class="level-age">7–9 anos</span>
+            <span class="level-emoji">🧸</span>
+          </div>
+          <div class="level-extra">Palavras, cores e comandos simples.</div>
+          <div class="level-extra-en">Words, colours and simple commands.</div>
+        </div>
+
+        <div class="level-card" onclick="selectAge(this, '10–12 anos')">
+          <div class="level-age-row">
+            <span class="level-age">10–12 anos</span>
+            <span class="level-emoji">🎯</span>
+          </div>
+          <div class="level-extra">Frases completas, perguntas e respostas.</div>
+          <div class="level-extra-en">Full sentences, questions and answers.</div>
+        </div>
+
+        <div class="level-card" onclick="selectAge(this, '13–15 anos')">
+          <div class="level-age-row">
+            <span class="level-age">13–15 anos</span>
+            <span class="level-emoji">⚡</span>
+          </div>
+          <div class="level-extra">Diálogos curtos, verbos e desafios.</div>
+          <div class="level-extra-en">Short dialogues, verbs and challenges.</div>
+        </div>
+
+        <div class="level-card" onclick="selectAge(this, 'Adulto iniciante')">
+          <div class="level-age-row">
+            <span class="level-age">Adulto iniciante</span>
+            <span class="level-emoji">☕</span>
+          </div>
+          <div class="level-extra">Frases úteis para viver em Portugal.</div>
+          <div class="level-extra-en">Useful phrases for living in Portugal.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME CARDS -->
+    <section id="games">
+      <div class="section-title">2. Escolhe o jogo de hoje</div>
+      <div class="section-title-en">2. Choose today’s game</div>
+      <div class="section-sub">Clica num jogo para abrir o quiz aqui em baixo.</div>
+      <div class="section-sub-en">Click a game to open the quiz below.</div>
+
+      <div class="games">
+        <div class="game-card game-preterito" onclick="showGame('preterito')">
+          <div class="game-title-row">
+            <span class="game-title">Pretérito perfeito</span>
+            <span class="game-emoji">⏳</span>
+          </div>
+          <div class="game-sub">Frases sobre ontem e “coisas que já fizeste”.</div>
+          <div class="game-sub-en">Sentences about yesterday and “things you’ve already done”.</div>
+          <div class="game-example">
+            Ex.: Ontem <strong>comi</strong> pizza. Já <strong>fui</strong> a Lisboa.
+          </div>
+          <div class="game-example-en">
+            Eg.: Yesterday I <strong>ate</strong> pizza. I’ve already <strong>been</strong> to Lisbon.
+          </div>
+        </div>
+
+        <div class="game-card game-imperativo" onclick="showGame('imperativo')">
+          <div class="game-title-row">
+            <span class="game-title">Imperativo</span>
+            <span class="game-emoji">🗣️</span>
+          </div>
+          <div class="game-sub">Comandos e pedidos educados em português.</div>
+          <div class="game-sub-en">Commands and polite requests in Portuguese.</div>
+          <div class="game-example">
+            Ex.: <strong>Vem</strong> jogar comigo! <strong>Fala</strong> mais devagar.
+          </div>
+          <div class="game-example-en">
+            Eg.: <strong>Come</strong> play with me! <strong>Speak</strong> more slowly.
+          </div>
+        </div>
+
+        <div class="game-card game-vocab" onclick="showGame('vocab')">
+          <div class="game-title-row">
+            <span class="game-title">Vocabulário do café</span>
+            <span class="game-emoji">🥐</span>
+          </div>
+          <div class="game-sub">Palavras para pastelaria e bebidas.</div>
+          <div class="game-sub-en">Words for bakery items and drinks.</div>
+          <div class="game-example">
+            Ex.: Um <strong>galão</strong> e um <strong>pastel de nata</strong>, por favor.
+          </div>
+          <div class="game-example-en">
+            Eg.: A <strong>galão</strong> (milky coffee) and a <strong>pastel de nata</strong>, please.
+          </div>
+        </div>
+
+        <div class="game-card game-dialogos" onclick="showGame('dialogos')">
+          <div class="game-title-row">
+            <span class="game-title">Mini diálogos</span>
+            <span class="game-emoji">💬</span>
+          </div>
+          <div class="game-sub">Conversas muito simples, com respostas.</div>
+          <div class="game-sub-en">Very simple conversations with answers.</div>
+          <div class="game-example">
+            Ex.: “Olá! Tudo bem?” — “<strong>Estou bem, obrigado!</strong>”
+          </div>
+          <div class="game-example-en">
+            Eg.: “Hi! How are you?” — “<strong>I’m fine, thank you!</strong>”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY QUESTION LABEL -->
+    <div class="daily-label">⭐ Pergunta do dia</div>
+    <div class="daily-label-en">⭐ Daily question</div>
+
+    <!-- GAME AREA – QUESTIONS ONLY IN PORTUGUESE -->
+    <section id="game-area">
+      <!-- Pretérito -->
+      <div class="game-screen" id="game-preterito">
+        <div class="game-title-main">Pretérito perfeito</div>
+        <div class="game-description">
+          Pratica frases no passado (ontem, semana passada, coisas que já fizeste).
+        </div>
+        <div class="question">
+          Ontem eu ______ um pastel de nata.
+        </div>
+        <div class="options">
+          <button class="option-btn" onclick="checkAnswer('preterito', 'como')">como</button>
+          <button class="option-btn" onclick="checkAnswer('preterito', 'comi')">comi</button>
+          <button class="option-btn" onclick="checkAnswer('preterito', 'comer')">comer</button>
+        </div>
+      </div>
+
+      <!-- Imperativo -->
+      <div class="game-screen" id="game-imperativo">
+        <div class="game-title-main">Imperativo</div>
+        <div class="game-description">
+          Dá comandos e pedidos educados em português.
+        </div>
+        <div class="question">
+          ______ mais devagar, por favor.
+        </div>
+        <div class="options">
+          <button class="option-btn" onclick="checkAnswer('imperativo', 'falo')">falo</button>
+          <button class="option-btn" onclick="checkAnswer('imperativo', 'fala')">fala</button>
+          <button class="option-btn" onclick="checkAnswer('imperativo', 'falar')">falar</button>
+        </div>
+      </div>
+
+      <!-- Vocabulário -->
+      <div class="game-screen" id="game-vocab">
+        <div class="game-title-main">Vocabulário do café</div>
+        <div class="game-description">
+          Aprende palavras para pastelaria e café em Portugal.
+        </div>
+        <div class="question">
+          No café, eu digo: “Queria um ______ e um pastel de nata, por favor.”
+        </div>
+        <div class="options">
+          <button class="option-btn yellow" onclick="checkAnswer('vocab', 'galão')">galão</button>
+          <button class="option-btn yellow" onclick="checkAnswer('vocab', 'carro')">carro</button>
+          <button class="option-btn yellow" onclick="checkAnswer('vocab', 'cão')">cão</button>
+        </div>
+      </div>
+
+      <!-- Diálogos -->
+      <div class="game-screen" id="game-dialogos">
+        <div class="game-title-main">Mini diálogos</div>
+        <div class="game-description">
+          Completa conversas muito simples do dia a dia.
+        </div>
+        <div class="question">
+          — Olá! Tudo bem?<br>
+          Qual é a melhor resposta?
+        </div>
+        <div class="options">
+          <button class="option-btn pink" onclick="checkAnswer('dialogos', 'bem')">Estou bem, obrigado!</button>
+          <button class="option-btn pink" onclick="checkAnswer('dialogos', 'mal')">Não sei.</button>
+          <button class="option-btn pink" onclick="checkAnswer('dialogos', 'estranho')">Pastel de nata!</button>
+        </div>
+      </div>
+
+      <!-- Shared feedback text -->
+      <div id="feedback"></div>
+      <div class="back-info">
+        Clica noutro jogo acima para mudar de quiz.
+      </div>
+    </section>
+
+    <!-- SUBSCRIPTIONS SECTION (same page) -->
+    <section id="subscriptions">
+      <div class="section-title">3. Planos para escolas e professores</div>
+      <div class="section-title-en">3. Plans for schools and teachers</div>
+
+      <p class="section-sub">
+        Para professores de inglês que querem introduzir português nas aulas de forma simples e divertida.
+      </p>
+      <p class="section-sub-en">
+        For English-school teachers who want to introduce Portuguese in a simple, fun way.
+      </p>
+
+      <div class="teacher-note">
+        👩‍🏫 Feito para turmas pequenas ou médias — ideal para “Portuguese Club” ou 1–2 aulas por semana.
+        <div class="teacher-note-en">
+          Designed for small/medium groups — perfect for a “Portuguese Club” or 1–2 lessons per week.
+        </div>
+      </div>
+
+      <div class="plans">
+        <!-- PLAN 1: FREE -->
+        <article class="plan">
+          <div class="plan-name">Plano Gratuito</div>
+          <div class="plan-name-en">Free Plan</div>
+
+          <div class="for-who">
+            Para experimentar com 1 turma ou em casa.
+          </div>
+          <div class="for-who-en">
+            To try it with 1 class or at home.
+          </div>
+
+          <div class="price">€0<span>/mês</span></div>
+          <div class="price-en">€0 / month</div>
+
+          <ul>
+            <li>Acesso aos 4 jogos base (pretérito, imperativo, vocabulário do café, mini diálogos).</li>
+            <li>Até 10 alunos a jogar com o mesmo ecrã.</li>
+            <li>Atualizações básicas ocasionais.</li>
+          </ul>
+          <div class="hint-en">
+            Access to 4 base games on a shared screen, for up to ~10 learners.
+          </div>
+
+          <button class="cta-button cta-outline">
+            Começar grátis • Start free
+          </button>
+          <div class="cta-note">
+            Sem cartão de crédito. No credit card required.
+          </div>
+        </article>
+
+        <!-- PLAN 2: TEACHER BASIC -->
+        <article class="plan">
+          <div class="plan-name">Teacher Basic</div>
+          <div class="plan-name-en">Teacher Basic</div>
+
+          <div class="for-who">
+            Para 1 professor com 1–2 turmas (até ~30 alunos).
+          </div>
+          <div class="for-who-en">
+            For 1 teacher with 1–2 classes (up to ~30 students).
+          </div>
+
+          <div class="price">€7<span>/mês</span></div>
+          <div class="price-en">≈ €7 per month (billed yearly)</div>
+
+          <ul>
+            <li>Tudo do plano gratuito.</li>
+            <li>Planos de aula simples com sugestões de uso em aula.</li>
+            <li>Acesso a conjuntos extra de perguntas por tempo verbal e tema.</li>
+            <li>Direito a usar em contexto escolar (clubes / aulas).</li>
+          </ul>
+          <div class="hint-en">
+            Extra question sets, simple lesson ideas, and school-friendly usage.
+          </div>
+
+          <button class="cta-button cta-outline">
+            Falar sobre Teacher Basic
+          </button>
+          <div class="cta-note">
+            Ideal para começar com uma turma. Great to start with one class.
+          </div>
+        </article>
+
+        <!-- PLAN 3: TEACHER PRO (MOST EXPENSIVE, WITH DAILY GAMES & TASKS) -->
+        <article class="plan popular">
+          <div class="plan-name">Teacher Pro – Jogos Diários</div>
+          <div class="plan-name-en">Teacher Pro – Daily Games</div>
+
+          <div class="for-who">
+            Para escolas ou professores que querem rotina diária com português.
+          </div>
+          <div class="for-who-en">
+            For schools/teachers who want a daily Portuguese routine.
+          </div>
+
+          <div class="price">€14<span>/mês</span></div>
+          <div class="price-en">≈ €14 per month (billed yearly)</div>
+
+          <ul>
+            <li>Tudo do Teacher Basic.</li>
+            <li><strong>Pergunta do dia</strong> nova todos os dias letivos.</li>
+            <li><strong>Mini tarefa diária</strong> pronta para projetar em sala (2–3 min).</li>
+            <li>Biblioteca em crescimento de jogos por tema (escola, comida, viagens, animais…).</li>
+            <li>Sugestões de progressão semanal (o que praticar em cada semana do período).</li>
+            <li>Licença para até 5 turmas / professores na mesma escola.</li>
+          </ul>
+          <div class="hint-en">
+            Includes a fresh daily question, mini daily tasks, themed game sets and multi-class usage.
+          </div>
+
+          <button class="cta-button cta-solid">
+            Quero Teacher Pro
+          </button>
+          <div class="cta-note">
+            Professores podem começar com Pro e depois ajustar. Teachers can start with Pro and adjust later.
+          </div>
+        </article>
+      </div>
+
+      <div class="faq">
+        <p><strong>Como pago?</strong></p>
+        <p>
+          Nesta fase os valores são apenas indicativos — a ideia é manter o preço acessível para escolas.
+        </p>
+        <p class="faq-en">
+          At this stage prices are indicative — the idea is to keep it affordable for schools.
+        </p>
+
+        <p style="margin-top:10px;"><strong>Posso usar em escolas internacionais com currículo britânico?</strong></p>
+        <p>
+          Sim. Os jogos foram pensados para escolas de língua inglesa que querem introduzir português europeu.
+        </p>
+        <p class="faq-en">
+          Yes. The games are designed for English-language schools that want to introduce European Portuguese.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Portu-Ease • Feito para principiantes em português.</span>
+      <span class="footer-en">Portu-Ease • Made for Portuguese beginners.</span>
+      <span class="link" onclick="window.scrollTo({top:0,behavior:'smooth'});">Voltar ao topo ↑</span>
+    </footer>
+  </main>
+
+  <script>
+    let selectedAge = null;
+
+    function selectAge(card, label) {
+      selectedAge = label;
+
+      var all = document.querySelectorAll(".level-card");
+      for (var i = 0; i < all.length; i++) {
+        all[i].classList.remove("level-selected");
+      }
+      card.classList.add("level-selected");
+
+      var text = document.getElementById("age-text");
+      if (text) {
+        text.textContent = "Idade escolhida: " + label + ". Agora escolhe um jogo.";
+      }
+    }
+
+    function showGame(type) {
+      var screens = document.querySelectorAll(".game-screen");
+      for (var i = 0; i < screens.length; i++) {
+        screens[i].classList.remove("active");
+      }
+
+      var feedback = document.getElementById("feedback");
+      if (feedback) feedback.textContent = "";
+
+      var id = "game-" + type;
+      var gameEl = document.getElementById(id);
+      if (gameEl) {
+        gameEl.classList.add("active");
+      }
+    }
+
+    function checkAnswer(game, answer) {
+      var feedback = document.getElementById("feedback");
+      if (!feedback) return;
+
+      if (game === "preterito") {
+        if (answer === "comi") {
+          feedback.textContent = "✅ Muito bem! “Ontem eu comi um pastel de nata.”";
+        } else {
+          feedback.textContent = "❌ Quase! No passado usamos “eu comi”.";
+        }
+      }
+
+      if (game === "imperativo") {
+        if (answer === "fala") {
+          feedback.textContent = "✅ Perfeito! “Fala mais devagar, por favor.”";
+        } else {
+          feedback.textContent = "❌ Ainda não. No imperativo aqui é “Fala...”.";
+        }
+      }
+
+      if (game === "vocab") {
+        if (answer === "galão") {
+          feedback.textContent = "✅ Muito bem! “Queria um galão e um pastel de nata, por favor.”";
+        } else {
+          feedback.textContent = "❌ Não é essa palavra. No café pedimos um “galão”.";
+        }
+      }
+
+      if (game === "dialogos") {
+        if (answer === "bem") {
+          feedback.textContent = "✅ Ótimo! “Estou bem, obrigado!” é a resposta natural.";
+        } else {
+          feedback.textContent = "❌ Essa resposta é estranha aqui. Tenta outra vez.";
+        }
+      }
+    }
+
+    // Start with no game selected; user chooses one.
+  </script>
+</body>
+</html>
